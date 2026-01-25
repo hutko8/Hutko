@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient Trend Explorer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #ffffff;
+        color: #1f2933;
+      }
+
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+
+      p {
+        font-size: 12px;
+        color: #52606d;
+        margin: 0 0 16px;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: #ffffff;
+        width: 100%;
+      }
+
+      button.secondary {
+        background: #f1f5f9;
+        color: #0f172a;
+        border: 1px solid #cbd5f5;
+      }
+
+      .section {
+        margin-bottom: 16px;
+      }
+
+      .trend-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .trend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+      }
+
+      .trend-preview {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+
+      .trend-meta {
+        flex: 1;
+      }
+
+      .trend-title {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .trend-colors {
+        font-size: 11px;
+        color: #64748b;
+      }
+
+      .trend-action {
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 8px;
+        border: none;
+        padding: 8px 10px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <h1>Генератор градієнтів</h1>
+      <p>Створіть випадковий градієнт або виберіть трендовий набір.</p>
+      <button id="random-btn">Згенерувати випадковий</button>
+    </div>
+
+    <div class="section">
+      <h1>Трендові градієнти</h1>
+      <div class="trend-list" id="trend-list"></div>
+    </div>
+
+    <script>
+      const trends = [
+        {
+          name: "Sunset Dream",
+          colors: ["#ff7a7a", "#ffc15e", "#6c63ff"],
+        },
+        {
+          name: "Neon Mint",
+          colors: ["#00f5a0", "#00d9f5", "#0061ff"],
+        },
+        {
+          name: "Aqua Citrus",
+          colors: ["#22d3ee", "#38bdf8", "#facc15"],
+        },
+        {
+          name: "Rose Quartz",
+          colors: ["#f472b6", "#fb7185", "#f97316"],
+        },
+        {
+          name: "Soft Aurora",
+          colors: ["#a5b4fc", "#f0abfc", "#5eead4"],
+        },
+        {
+          name: "Night Pulse",
+          colors: ["#0f172a", "#2563eb", "#ec4899"],
+        },
+      ];
+
+      const list = document.getElementById("trend-list");
+
+      trends.forEach((trend, index) => {
+        const item = document.createElement("div");
+        item.className = "trend-item";
+
+        const preview = document.createElement("div");
+        preview.className = "trend-preview";
+        preview.style.background = `linear-gradient(135deg, ${trend.colors.join(", ")})`;
+
+        const meta = document.createElement("div");
+        meta.className = "trend-meta";
+
+        const title = document.createElement("div");
+        title.className = "trend-title";
+        title.textContent = trend.name;
+
+        const colors = document.createElement("div");
+        colors.className = "trend-colors";
+        colors.textContent = trend.colors.join(" · ");
+
+        const action = document.createElement("button");
+        action.className = "trend-action";
+        action.textContent = "Застосувати";
+        action.addEventListener("click", () => {
+          parent.postMessage({ pluginMessage: { type: "apply-trend", index } }, "*");
+        });
+
+        meta.appendChild(title);
+        meta.appendChild(colors);
+
+        item.appendChild(preview);
+        item.appendChild(meta);
+        item.appendChild(action);
+
+        list.appendChild(item);
+      });
+
+      document.getElementById("random-btn").addEventListener("click", () => {
+        parent.postMessage({ pluginMessage: { type: "random-gradient" } }, "*");
+      });
+    </script>
+  </body>
+</html>
