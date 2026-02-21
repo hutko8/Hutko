@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gold & Silver Position Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card calculator-card">
+        <header>
+          <p class="tag">Trading Toolkit</p>
+          <h1>Калькулятор позиції: золото та срібло</h1>
+          <p class="subtitle">
+            Введи параметри свого акаунту та угоди — калькулятор автоматично порахує рекомендований
+            розмір позиції, маржу та потенційний P/L.
+          </p>
+        </header>
+
+        <form id="position-form" class="grid" novalidate>
+          <label>
+            Інструмент
+            <select id="instrument" name="instrument">
+              <option value="XAUUSD">XAUUSD (Gold)</option>
+              <option value="XAGUSD">XAGUSD (Silver)</option>
+            </select>
+          </label>
+
+          <label>
+            Баланс акаунту (USD)
+            <input id="balance" name="balance" type="number" min="0" step="0.01" value="10000" required />
+          </label>
+
+          <label>
+            Ризик на угоду (%)
+            <input id="riskPercent" name="riskPercent" type="number" min="0.01" max="100" step="0.01" value="1" required />
+          </label>
+
+          <label>
+            Плече (leverage)
+            <input id="leverage" name="leverage" type="number" min="1" step="1" value="100" required />
+          </label>
+
+          <label>
+            Ціна входу
+            <input id="entryPrice" name="entryPrice" type="number" min="0.0001" step="0.0001" value="2350" required />
+          </label>
+
+          <label>
+            Stop Loss
+            <input id="stopLoss" name="stopLoss" type="number" min="0.0001" step="0.0001" value="2338" required />
+          </label>
+
+          <label>
+            Take Profit (опційно)
+            <input id="takeProfit" name="takeProfit" type="number" min="0.0001" step="0.0001" placeholder="Наприклад: 2380" />
+          </label>
+
+          <label>
+            Комісія (USD за 1 лот, round-turn)
+            <input id="commissionPerLot" name="commissionPerLot" type="number" min="0" step="0.01" value="0" />
+          </label>
+
+          <button type="submit" class="btn-primary">Розрахувати позицію</button>
+        </form>
+
+        <p id="error-message" class="error" role="alert" aria-live="polite"></p>
+      </section>
+
+      <section class="card results-card" aria-live="polite">
+        <h2>Результати</h2>
+        <div class="results-grid" id="results-grid">
+          <article><span>Напрямок</span><strong id="direction">—</strong></article>
+          <article><span>Сума ризику</span><strong id="riskAmount">—</strong></article>
+          <article><span>Distance до SL</span><strong id="slDistance">—</strong></article>
+          <article><span>Розмір позиції (лоти)</span><strong id="lotSize">—</strong></article>
+          <article><span>Обсяг (унцій)</span><strong id="units">—</strong></article>
+          <article><span>Номінал позиції</span><strong id="notional">—</strong></article>
+          <article><span>Потрібна маржа</span><strong id="margin">—</strong></article>
+          <article><span>R:R (до TP)</span><strong id="rr">—</strong></article>
+          <article><span>Потенц. прибуток (до TP)</span><strong id="potentialProfit">—</strong></article>
+          <article><span>Комісія</span><strong id="commission">—</strong></article>
+          <article><span>Очікув. результат після комісії</span><strong id="netResult">—</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
